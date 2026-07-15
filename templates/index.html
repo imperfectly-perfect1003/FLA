@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>QFA Encryption-Decryption</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='qfa_state_animation.js') }}"></script>
+</head>
+<body>
+  <h1>Quantum Finite Automata Encryption & Decryption</h1>
+  
+  <!-- Animation Container -->
+  <div class="animation-section">
+    <h2>🔬 Quantum Process Visualization</h2>
+    <div class="info-panel">
+      <h3>Quantum Finite Automaton States:</h3>
+      <div class="process-steps">
+        <div class="step">
+          <span class="step-number">q₀</span>
+          <span class="step-text">Initial State - Ready to accept input character</span>
+        </div>
+        <div class="step">
+          <span class="step-number">q₁</span>
+          <span class="step-text">Reading State - Convert character to 8-qubit representation</span>
+        </div>
+        <div class="step">
+          <span class="step-number">q₂</span>
+          <span class="step-text">Processing State - Apply quantum X gates based on key bits</span>
+        </div>
+        <div class="step">
+          <span class="step-number">q₃</span>
+          <span class="step-text">Measuring State - Collapse quantum states to classical bits</span>
+        </div>
+        <div class="step">
+          <span class="step-number">qf</span>
+          <span class="step-text">Final State - Character processed, ready for next input</span>
+        </div>
+      </div>
+    </div>
+    <div id="animation-container"></div>
+    <div class="animation-controls">
+      <button type="button" id="animateBtn" class="animate-btn">🚀 Encrypt Animation</button>
+      <button type="button" id="decryptBtn" class="animate-btn">🔓 Decrypt Animation</button>
+      <button type="button" id="stopAnimationBtn" class="animate-btn">⏹️ Stop Animation</button>
+    </div>
+    <div class="legend">
+      <div class="legend-item">
+        <span class="legend-color qubit-0"></span>
+        <span>|0⟩ Qubit State</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-color qubit-1"></span>
+        <span>|1⟩ Qubit State</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-color x-gate"></span>
+        <span>X Gate (Quantum XOR)</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-color measurement"></span>
+        <span>Active State Transition</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-color" style="background-color: #00ffff; border-radius: 50%;"></span>
+        <span>Current QFA State</span>
+      </div>
+    </div>
+  </div>
+  
+  <form method="post" action="/">
+    <label for="plaintext">Plaintext:</label><br>
+    <textarea id="plaintext" name="plaintext" rows="4" cols="50">{{ result.plaintext if result else '' }}</textarea><br><br>
+    
+    <label for="key">Key:</label><br>
+    <input type="text" id="key" name="key" value="{{ result.key if result else '' }}"><br><br>
+    
+    <label for="mode">Mode:</label><br>
+    <select id="mode" name="mode">
+      <option value="classical" {% if result and result.mode == "Classical XOR Cipher" %}selected{% endif %}>Classical XOR Cipher</option>
+      <option value="pqfa" {% if result and result.mode == "Probabilistic QFA" %}selected{% endif %}>Probabilistic QFA</option>
+    </select><br><br>
+    
+    <input type="submit" value="Encrypt & Decrypt">
+    <button type="button" id="resetBtn">Reset</button>
+  </form>
+  
+  <div id="result">
+    {% if result %}
+      <h3>Mode: {{ result.mode }}</h3>
+      <p><strong>Plaintext:</strong> {{ result.plaintext }}</p>
+      <p><strong>Ciphertext (hex):</strong> {{ result.cipher_hex }}</p>
+      <p><strong>Decrypted:</strong> {{ result.decrypted }}</p>
+      
+      {% if result.mode == "Probabilistic QFA" %}
+        <h4>Fidelity per character:</h4>
+        <ul>
+          {% for fidelity in result.fidelities %}
+            {% if fidelity >= 0.8 %}
+              <li class="fid-high">{{ fidelity }}</li>
+            {% elif fidelity >= 0.5 %}
+              <li class="fid-mid">{{ fidelity }}</li>
+            {% else %}
+              <li class="fid-low">{{ fidelity }}</li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+        <p><strong>Average Fidelity:</strong> {{ result.avg_fidelity }}</p>
+      {% endif %}
+    {% endif %}
+  </div>
+  
+  <script>
+    // Initialize animations when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+      console.log('DOM loaded, initializing QFA animations...');
+      initializeQFAAnimations();
+      
+      // Animation control buttons
+      document.getElementById('animateBtn').addEventListener('click', function() {
+        const plaintext = document.getElementById('plaintext').value || 'HELLO';
+        const key = document.getElementById('key').value || 'KEY';
+        const mode = document.getElementById('mode').value;
+        
+        console.log('QFA Animation button clicked:', { plaintext, key, mode });
+        
+        // Always use the QFA state animation for both modes
+        startQFAEncryptionAnimation(plaintext, key);
+      });
+      
+      document.getElementById('stopAnimationBtn').addEventListener('click', function() {
+        stopQFAAnimation();
+      });
+      
+      // Decrypt animation button
+      document.getElementById('decryptBtn').addEventListener('click', function() {
+        const plaintext = document.getElementById('plaintext').value || 'HELLO';
+        const key = document.getElementById('key').value || 'KEY';
+        
+        console.log('Decrypt animation button clicked:', { plaintext, key });
+        
+        // First encrypt to get ciphertext, then show decryption
+        // For demonstration, we'll show the decryption process with the same input
+        startQFADecryptionAnimation(plaintext, key);
+      });
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', function() {
+      // Clear all input fields
+      document.getElementById('plaintext').value = '';
+      document.getElementById('key').value = '';
+      document.getElementById('mode').selectedIndex = 0;
+      
+      // Clear outputs
+      const resultDiv = document.getElementById('result');
+      if (resultDiv) {
+        resultDiv.innerHTML = '';
+      }
+      
+      // Stop animation
+      stopQFAAnimation();
+    });
+  </script>
+</body>
+</html>

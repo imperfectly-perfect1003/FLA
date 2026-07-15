@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="Quantum Finite Automaton Cryptography - Advanced encryption using quantum computing principles with embedded key technology" />
+    <meta name="keywords" content="quantum cryptography, QFA, encryption, decryption, quantum computing, cybersecurity" />
+    <meta name="author" content="QFA Cryptography Team" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://qfa-crypto.app/" />
+    <meta property="og:title" content="QFA Cryptography - Quantum Encryption Made Simple" />
+    <meta property="og:description" content="Experience the future of encryption with Quantum Finite Automaton cryptography. Secure, fast, and revolutionary." />
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://qfa-crypto.app/" />
+    <meta property="twitter:title" content="QFA Cryptography - Quantum Encryption Made Simple" />
+    <meta property="twitter:description" content="Experience the future of encryption with Quantum Finite Automaton cryptography. Secure, fast, and revolutionary." />
+    
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    
+    <!-- Preload fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <title>QFA Cryptography - Quantum Encryption Platform</title>
+    
+    <style>
+      /* Critical CSS for immediate paint */
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+        min-height: 100vh;
+        color: #ffffff;
+      }
+      
+      #root {
+        min-height: 100vh;
+      }
+      
+      code {
+        font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+      }
+      
+      /* Loading spinner */
+      .loading-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        flex-direction: column;
+      }
+      
+      .loading-spinner {
+        width: 50px;
+        height: 50px;
+        border: 4px solid rgba(0, 255, 255, 0.3);
+        border-radius: 50%;
+        border-top-color: #00ffff;
+        animation: spin 1s linear infinite;
+      }
+      
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+      
+      .loading-text {
+        margin-top: 1rem;
+        color: #00ffff;
+        font-size: 1.2rem;
+        font-weight: 500;
+      }
+      
+      .loading-subtext {
+        margin-top: 0.5rem;
+        color: #cccccc;
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root">
+      <!-- Loading screen while React loads -->
+      <div class="loading-container">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Initializing Quantum Cryptography</div>
+        <div class="loading-subtext">Preparing quantum states...</div>
+      </div>
+    </div>
+  </body>
+</html>
